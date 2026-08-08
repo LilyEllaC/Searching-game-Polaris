@@ -174,6 +174,7 @@ class Geese:
         self.height=100
         image=pygame.image.load("assets/goose.png")
         self.image=pygame.transform.scale(image,(self.width, self.height))
+        self.startingImage=self.image
         self.rect=self.image.get_rect()
 
         #chasing stuff
@@ -195,8 +196,8 @@ class Geese:
                 self.positions+=difference*self.speed
 
             #pointing the dude
-            #angle=difference.angle_to(pygame.math.Vector2(1,0))
-            #self.image=pygame.transform.rotate(self.image, angle)
+            angle=difference.angle_to(pygame.math.Vector2(1,0))
+            self.image=pygame.transform.rotate(self.startingImage, angle)
 
     def draw(self, goalX, goalY, globalX):
         self.follow(goalX, goalY, globalX)
