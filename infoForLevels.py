@@ -24,6 +24,16 @@ class Game():
         self.rocks=[]
         for i in range(self.numRocks):
             self.rocks.append(sprites.Rocks(self.globalX, random.randint(200, 800), random.randint(100, const.WIDTH-200)))
+            if self.player.rect.colliderect(self.rocks[i].rect):
+                self.rocks[i].x, self.rocks[i].y=random.randint(200, 800), random.randint(100, const.WIDTH-200)
+                self.rocks[i].rect.x, self.rocks[i].rect.y=self.rocks[i].x, self.rocks[i].y
+            #looping so it works
+            while self.player.rect.colliderect(self.rocks[i].rect):
+                print("Fixing")
+                self.rocks[i].x, self.rocks[i].y=random.randint(200, 800), random.randint(100, const.WIDTH-200)
+                self.rocks[i].rect.x, self.rocks[i].rect.y=self.rocks[i].x, self.rocks[i].y
+                
+                
 
 
 

@@ -222,6 +222,7 @@ class Rocks:
         self.image=pygame.transform.rotate(self.image, random.randint(0,360))
         self.rect=self.image.get_rect()
 
+
     def checkCollisions(self, sprite):
         if sprite.rect.colliderect(self.rect):
             if hasattr(sprite, 'positions'):
@@ -245,21 +246,40 @@ class Rocks:
         self.rect.x, self.rect.y=self.x+globalX, self.y
         pygame.draw.rect(const.SCREEN, const.ORANGE, self.rect, 2)
 
+class Staircase():
+    def __init__(self):
+        self.x
+
 
 class Background():
     def __init__(self, globalX, minX):
+        #background-background stuff
         self.x=globalX
         self.width=2300
-        self.tubX=globalX+self.width
         self.y=0
         self.image=pygame.image.load("assets/grass.png")
         self.image=pygame.transform.scale(self.image,(self.width, 900))
+
+        #tub stuff
+        self.tubX=globalX+self.width
         image=pygame.image.load("assets/bathtub.png")
         self.tubImage=pygame.transform.scale(image, (900, 530))
         self.tubImage=pygame.transform.rotate(self.tubImage, 90)
 
+        #stair stuff
+        self.moving=False
+        self.stairWidth=210
+        self.stairHeight=160
+        self.stairX=self.tubX-self.stairWidth-30
+        self.stairY=20
+        image=pygame.image.load("assets/stairs.png")
+        self.stairImage=pygame.transform.scale(image, (self.stairWidth, self.stairHeight))
+        
     def draw(self, globalX):
         self.x=globalX
         const.SCREEN.blit(self.image, (self.x, self.y))
         self.tubX=globalX+self.width
         const.SCREEN.blit(self.tubImage, (self.tubX, self.y))
+        if not self.moving:
+            self.stairX=self.tubX-self.stairWidth-30
+        const.SCREEN.blit(self.stairImage, (self.stairX, self.stairY))
