@@ -9,3 +9,5 @@ def run():
     util.toScreen("GAME", const.FONT75, const.BLACK, const.WIDTH // 2, 80)
 
     gameStuff.globalX=gameStuff.player.draw(gameStuff.globalX)
+    for duck in gameStuff.ducks:
+        duck.draw(gameStuff.globalX)

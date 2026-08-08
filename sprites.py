@@ -5,7 +5,7 @@ import utilities as util
 
 
 class Player:
-    def __init__(self):
+    def __init__(self, minX, maxX):
         self.x=const.WIDTH//2
         self.y=const.HEIGHT//2
         self.width=130
@@ -13,8 +13,8 @@ class Player:
         self.speed=10
         self.allowedLeft=False
         self.allowedRight=True
-        self.maxX=500
-        self.minX=-500
+        self.maxX=maxX
+        self.minX=minX
 
         #image
         image=pygame.image.load("assets/Duck.png")
@@ -38,6 +38,7 @@ class Player:
                 globalX+=self.speed
                 #re-evaluate if allowed 
                 if globalX>=self.maxX:
+                    print("X: "+str(globalX))
                     self.allowedLeft=False
                 if globalX>=self.minX:
                     self.allowedRight=True
@@ -51,6 +52,7 @@ class Player:
                 globalX-=self.speed
                 #re-evaluate if allowed 
                 if globalX<=self.minX:
+                    print("X: "+str(globalX))
                     self.allowedRight=False
                 if globalX<=self.maxX:
                     self.allowedLeft=True
@@ -58,7 +60,6 @@ class Player:
                 self.x+=self.speed
                 if self.x>const.WIDTH//2:
                     self.allowedLeft=True
-        print("Right: "+str(self.allowedRight)+"Left: "+str(self.allowedLeft))
         return globalX
 
     def draw(self, globalX):
@@ -67,13 +68,31 @@ class Player:
         const.SCREEN.blit(self.image, (self.x, self.y))
         return globalX
 
+class Ducks:
+    def __init__(self, globalX, x, y, text, number):
+        self.x=globalX+x
+        self.y=y
+        self.text=text
+        if y>const.HEIGHT//2:
+            self.direction=90
+        else: 
+            self.direction=270
+
+        ducks=["assets/redDuck.png", "assets/orangeDuck.png", "assets/greenDuck.png", "assets/blueDuck.png", "assets/purpleDuck.png"]
+        image=pygame.image.load(ducks[number])
+        self.image=pygame.transform.scale(image, (130, 100))
+        self.image=pygame.transform.rotate(self.image, self.direction)
+
+    def draw(self, globalX):
+        const.SCREEN.blit(self.image, (self.x+globalX, self.y))
+        util.toScreen(self.text, const.FONT30, const.BLACK, self.x+globalX, self.y-50)
 
 class Background():
     def __init__(self, globalX):
         self.x=globalX
-        self.y=-500
+        self.y=0
         self.image=pygame.image.load("assets/grass.png")
-        self.image=pygame.transform.scale(self.image,(2000, 900))
+        self.image=pygame.transform.scale(self.image,(2300, 900))
 
     def draw(self, globalX):
         self.x=globalX
