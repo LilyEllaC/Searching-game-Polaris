@@ -4,7 +4,7 @@ pygame.init()
 
 
 # game set up
-WIDTH, HEIGHT = 1500, 1000
+WIDTH, HEIGHT = 1300, 900
 FPS = 30
 FPS_SCALING = 30 / FPS
 CLOCK = pygame.time.Clock()
