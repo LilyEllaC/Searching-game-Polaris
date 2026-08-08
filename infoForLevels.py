@@ -5,10 +5,10 @@ import constants as const
 class Game():
     def __init__(self):
         self.globalX=0
-        self.minX=-1000
+        self.minX=-1200
         self.maxX=0
         self.player=sprites.Player(self.minX, self.maxX)
-        self.background=sprites.Background(self.globalX)
+        self.background=sprites.Background(self.globalX, self.minX)
 
         #other ducks
         questions=[("How many of the rocks are red?",2), ("What colour is george?","PURPLE"), ("Another question", 3), ("fourth question", "answer"), ("last question", 10)]

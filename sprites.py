@@ -67,7 +67,7 @@ class Player:
                     self.allowedRight=False
                 if globalX<=self.maxX:
                     self.allowedLeft=True
-            elif self.x+self.width<const.WIDTH:
+            elif self.x+self.width<const.WIDTH-200:
                 self.x+=self.speed
                 if self.x>const.WIDTH//2:
                     self.allowedLeft=True
@@ -79,6 +79,7 @@ class Player:
         const.SCREEN.blit(self.image, (self.x, self.y))
         pygame.draw.rect(const.SCREEN, const.ORANGE, self.rect, 2)
         return globalX
+
 
 class Ducks:
     def __init__(self, globalX, x, y, text, number, answer):
@@ -113,7 +114,6 @@ class Ducks:
         self.answerBox.hoveredOver()
         self.answerStuff.draw()
         
-
 class Boxes:
     def __init__(self, x, y, colourNum):
         self.x = x
@@ -148,7 +148,6 @@ class Boxes:
         self.colour = self.colours[self.colourNum]
         self.image = pygame.draw.rect(const.SCREEN, self.colour, self.rect)
 
-
 class Answer:
     def __init__(self, correctResponse, x, y):
         self.letter = " "
@@ -165,6 +164,7 @@ class Answer:
         else:
             colour = const.BLACK
         util.toScreenCorner(self.letter, self.font, colour, self.x, self.y)
+
 
 class Geese:
     def __init__(self, x, y):
@@ -205,6 +205,7 @@ class Geese:
         const.SCREEN.blit(self.image, (self.positions.x+globalX, self.positions.y))
         pygame.draw.rect(const.SCREEN, const.ORANGE, self.rect, 2)
 
+
 class Rocks:
     def __init__(self, globalX, x, y):
         self.x=globalX+x
@@ -244,13 +245,21 @@ class Rocks:
         self.rect.x, self.rect.y=self.x+globalX, self.y
         pygame.draw.rect(const.SCREEN, const.ORANGE, self.rect, 2)
 
+
 class Background():
-    def __init__(self, globalX):
+    def __init__(self, globalX, minX):
         self.x=globalX
+        self.width=2300
+        self.tubX=globalX+self.width
         self.y=0
         self.image=pygame.image.load("assets/grass.png")
-        self.image=pygame.transform.scale(self.image,(2300, 900))
+        self.image=pygame.transform.scale(self.image,(self.width, 900))
+        image=pygame.image.load("assets/bathtub.png")
+        self.tubImage=pygame.transform.scale(image, (900, 530))
+        self.tubImage=pygame.transform.rotate(self.tubImage, 90)
 
     def draw(self, globalX):
         self.x=globalX
         const.SCREEN.blit(self.image, (self.x, self.y))
+        self.tubX=globalX+self.width
+        const.SCREEN.blit(self.tubImage, (self.tubX, self.y))

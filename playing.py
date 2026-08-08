@@ -10,12 +10,10 @@ from infoForLevels import gameStuff
 
 #functions for giving the ducks an answer
 def typing(event):
-    print("wanting to type")
     # getting them to be allowed to type
     for duck in gameStuff.ducks:
         text=duck.answerStuff
         if text.mouseOver:
-            print("Typing")
             if event.key == pygame.K_BACKSPACE:
                 text.letter = " "
             else:
