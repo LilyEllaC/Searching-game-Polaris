@@ -16,7 +16,15 @@ class Game():
         self.geese=[]
         for i in range(4):
             self.ducks.append(sprites.Ducks(self.globalX, random.randint(self.maxX+30, self.minX*-1+const.WIDTH-130), random.randint(30, const.HEIGHT-130), questions[i], i))
-        self.geese.append(sprites.Geese(random.randint(self.maxX+30, self.minX*-1+const.WIDTH-130), random.randint(30, const.HEIGHT-130)))
+            self.geese.append(sprites.Geese(random.randint(self.maxX+30, self.minX*-1+const.WIDTH-130), random.randint(30, const.HEIGHT-130)))
+
+        #rocks
+        self.numRocks=random.randint(3,10)
+        self.rocks=[]
+        for i in range(self.numRocks):
+            self.rocks.append(sprites.Rocks(self.globalX, random.randint(200, 800), random.randint(100, const.WIDTH-200)))
+
+
 
 #creating the stuff 
 gameStuff=Game()

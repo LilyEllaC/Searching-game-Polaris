@@ -1,3 +1,4 @@
+import random 
 import pygame
 import constants as const
 import utilities as util
@@ -23,8 +24,18 @@ class Player:
         self.imageLeft=pygame.transform.rotate(self.image, 180)
         self.imageUp=pygame.transform.rotate(self.image, 90)
         self.imageDown=pygame.transform.rotate(self.image, 270)
+        self.rect=self.image.get_rect()
 
-    def move(self, keys, globalX):
+    def reset(self):
+        self.x=const.WIDTH//2
+        self.y=const.HEIGHT//2
+        self.allowedLeft=False
+        self.allowedRight=True
+        self.image=self.imageRight
+
+    def move(self, globalX):
+        keys=pygame.key.get_pressed()
+
         if keys[pygame.K_UP] and self.y>0:
             self.y-=self.speed
             self.image=self.imageUp
@@ -63,9 +74,10 @@ class Player:
         return globalX
 
     def draw(self, globalX):
-        keys=pygame.key.get_pressed()
-        globalX=self.move(keys, globalX)
+        self.rect.x, self.rect.y=self.x, self.y
+        globalX=self.move(globalX)
         const.SCREEN.blit(self.image, (self.x, self.y))
+        pygame.draw.rect(const.SCREEN, const.ORANGE, self.rect, 2)
         return globalX
 
 class Ducks:
@@ -91,8 +103,11 @@ class Geese:
     def __init__(self, x, y):
         self.x=x
         self.y=y
+        self.width=140
+        self.height=100
         image=pygame.image.load("assets/goose.png")
-        self.image=pygame.transform.scale(image,(140, 100))
+        self.image=pygame.transform.scale(image,(self.width, self.height))
+        self.rect=self.image.get_rect()
 
         #chasing stuff
         self.speed=3
@@ -118,8 +133,49 @@ class Geese:
 
     def draw(self, goalX, goalY, globalX):
         self.follow(goalX, goalY, globalX)
+        self.rect.x, self.rect.y=self.positions
+        self.rect.x+=globalX
         const.SCREEN.blit(self.image, (self.positions.x+globalX, self.positions.y))
+        pygame.draw.rect(const.SCREEN, const.ORANGE, self.rect, 2)
+
+class Rocks:
+    def __init__(self, globalX, x, y):
+        self.x=globalX+x
+        self.y=y
+        self.width=130
+        self.height=100
+        if y>const.HEIGHT//2:
+            self.direction=90
+        else: 
+            self.direction=270
+
+        image=pygame.image.load("assets/rock.png")
+        self.image=pygame.transform.scale(image, (self.width, self.height))
+        self.image=pygame.transform.rotate(self.image, random.randint(0,360))
+        self.rect=self.image.get_rect()
+
+    def checkCollisions(self, sprite):
+        if sprite.rect.colliderect(self.rect):
+            if hasattr(sprite, 'positions'):
+                sprite.x, sprite.y=sprite.positions
+            #actually colliding
+            if abs(sprite.x+sprite.width-self.x)<100:
+                sprite.x-=10
+            elif abs(self.x+self.width-sprite.x)<100:
+                sprite.x+=10
+            if abs(sprite.y+sprite.height-self.y)<100:
+                sprite.y-=10
+            elif abs(self.y+self.height-sprite.y)<100:
+                sprite.y+=10
+
+            #updating  posieions
+            if hasattr(sprite, 'positions'):
+                sprite.positions=pygame.math.Vector2(sprite.x, sprite.y)
         
+    def draw(self, globalX):
+        const.SCREEN.blit(self.image, (self.x+globalX, self.y))
+        self.rect.x, self.rect.y=self.x+globalX, self.y
+        pygame.draw.rect(const.SCREEN, const.ORANGE, self.rect, 2)
 
 class Background():
     def __init__(self, globalX):
