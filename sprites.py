@@ -122,8 +122,6 @@ class Ducks:
         self.answerStuff.draw()
 
         
-
-        
 class Boxes:
     def __init__(self, x, y, colourNum):
         self.x = x
@@ -143,6 +141,7 @@ class Boxes:
         # having it not flash
         if self.colourNum == 0 or self.colourNum == 1:
             self.colourNum = 0
+            self.hovered=False
         else:
             self.colourNum = 2
             self.hovered=False
@@ -169,7 +168,10 @@ class Answer:
         self.mouseOver = False
 
     def draw(self):
+        if self.letter!=" ":
+            print(self.letter+"   "+self.correctResponse)
         if self.letter == self.correctResponse:
+            print("Correct!")
             colour = const.GREEN
         else:
             colour = const.BLACK
@@ -257,10 +259,6 @@ class Rocks:
         self.rect.x, self.rect.y=self.x+globalX, self.y
         pygame.draw.rect(const.SCREEN, const.ORANGE, self.rect, 2)
 
-class Staircase():
-    def __init__(self):
-        self.x
-
 
 class Background():
     def __init__(self, globalX, minX):
@@ -269,7 +267,9 @@ class Background():
         self.width=2300
         self.y=0
         self.image=pygame.image.load("assets/grass.png")
-        self.image=pygame.transform.scale(self.image,(self.width, 900))
+        self.image=pygame.transform.scale(self.image,(self.width, const.HEIGHT))
+        image2=pygame.image.load("assets/grassWithFigures.png")
+        self.image2=pygame.transform.scale(image2, (self.width, const.HEIGHT))
 
         #tub stuff
         self.tubX=globalX+self.width

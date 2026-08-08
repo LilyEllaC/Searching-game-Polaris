@@ -26,7 +26,7 @@ class Game():
 
                         
         #other ducks
-        questions=[("How many of the rocks are red?", "2"), ("What colour is the that stole the pineapple?","PURPLE"), ("How many stickfigures are hidden in the grass?", "7"), ("How many rocks are there?", str(self.numRocks)), ("last question", 10)]
+        questions=[("How many of the rocks are red?", " 2"), ("What colour is the that stole the pineapple?"," PURPLE"), ("How many stickfigures are hidden in the grass?", " 7"), ("How many rocks are there?", " "+str(self.numRocks)), ("last question", " 10")]
         self.ducks=[]
         self.geese=[]
         for i in range(5):

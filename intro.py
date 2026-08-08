@@ -27,7 +27,7 @@ def showScene():
         if gameStuff.timer>4:
             gameStuff.sceneNum=1
             gameStuff.timer=0
-    #view travels right stopping just at the bth and stairs
+    #view travels right stopping just at the bath and stairs
     elif gameStuff.sceneNum==1:
         #drawing player and rocks
         gameStuff.player.draw()
@@ -59,6 +59,7 @@ def showScene():
 
     #on the way back the ducks are asking questions
     elif gameStuff.sceneNum==3:
+        gameStuff.background.image=gameStuff.background.image2
         gameStuff.player.draw()
         for rock in gameStuff.rocks:
             rock.draw(gameStuff.globalX)
