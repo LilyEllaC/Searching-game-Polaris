@@ -3,8 +3,9 @@ import sprites
 
 class Game():
     def __init__(self):
-        self.player=sprites.Player()
         self.globalX=0
+        self.player=sprites.Player()
+        self.background=sprites.Background(self.globalX)
 
 
 
