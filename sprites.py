@@ -87,6 +87,40 @@ class Ducks:
         const.SCREEN.blit(self.image, (self.x+globalX, self.y))
         util.toScreen(self.text, const.FONT30, const.BLACK, self.x+globalX, self.y-50)
 
+class Geese:
+    def __init__(self, x, y):
+        self.x=x
+        self.y=y
+        image=pygame.image.load("assets/goose.png")
+        self.image=pygame.transform.scale(image,(140, 100))
+
+        #chasing stuff
+        self.speed=3
+        self.goalPositions=pygame.math.Vector2(0, 0)
+        self.positions=pygame.math.Vector2(self.x, self.y)
+
+    def follow(self, goalX, goalY, globalX):
+        self.goalPositions.x=goalX
+        self.goalPositions.y=goalY
+
+        difference=self.goalPositions-(self.positions.x+globalX, self.positions.y)
+        distance=difference.length()
+
+        #actually moving the thing
+        if distance>self.speed:
+            if distance<800:
+                difference.normalize_ip()
+                self.positions+=difference*self.speed
+
+            #pointing the dude
+            #angle=difference.angle_to(pygame.math.Vector2(1,0))
+            #self.image=pygame.transform.rotate(self.image, angle)
+
+    def draw(self, goalX, goalY, globalX):
+        self.follow(goalX, goalY, globalX)
+        const.SCREEN.blit(self.image, (self.positions.x+globalX, self.positions.y))
+        
+
 class Background():
     def __init__(self, globalX):
         self.x=globalX

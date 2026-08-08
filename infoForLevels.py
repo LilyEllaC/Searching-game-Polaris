@@ -13,9 +13,10 @@ class Game():
         #other ducks
         questions=["How many of the rocks are red?", "What colour is george?", "Another question", "fourth question", "last question"]
         self.ducks=[]
+        self.geese=[]
         for i in range(4):
             self.ducks.append(sprites.Ducks(self.globalX, random.randint(self.maxX+30, self.minX*-1+const.WIDTH-130), random.randint(30, const.HEIGHT-130), questions[i], i))
-
+        self.geese.append(sprites.Geese(random.randint(self.maxX+30, self.minX*-1+const.WIDTH-130), random.randint(30, const.HEIGHT-130)))
 
 #creating the stuff 
 gameStuff=Game()

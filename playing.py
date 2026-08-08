@@ -11,3 +11,5 @@ def run():
     gameStuff.globalX=gameStuff.player.draw(gameStuff.globalX)
     for duck in gameStuff.ducks:
         duck.draw(gameStuff.globalX)
+    for goose in gameStuff.geese:
+        goose.draw(gameStuff.player.x, gameStuff.player.y, gameStuff.globalX)
