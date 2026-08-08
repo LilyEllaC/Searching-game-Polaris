@@ -23,12 +23,13 @@ def typing(event):
 
 
 def run():
-    const.SCREEN.fill(const.LIGHT_GREEN)
     gameStuff.background.draw(gameStuff.globalX)
     util.toScreen("GAME", const.FONT75, const.BLACK, const.WIDTH // 2, 80)
 
     #drawing the sprites
-    gameStuff.globalX=gameStuff.player.draw(gameStuff.globalX)
+    gameStuff.player.draw()
+    gameStuff.globalX=gameStuff.player.move(gameStuff.globalX)
+
     for duck in gameStuff.ducks:
         duck.draw(gameStuff.globalX)
         

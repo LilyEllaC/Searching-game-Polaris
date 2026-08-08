@@ -73,12 +73,10 @@ class Player:
                     self.allowedLeft=True
         return globalX
 
-    def draw(self, globalX):
+    def draw(self):
         self.rect.x, self.rect.y=self.x, self.y
-        globalX=self.move(globalX)
         const.SCREEN.blit(self.image, (self.x, self.y))
         pygame.draw.rect(const.SCREEN, const.ORANGE, self.rect, 2)
-        return globalX
 
 
 class Ducks:

@@ -33,7 +33,9 @@ class Game():
                 self.rocks[i].x, self.rocks[i].y=random.randint(200, 800), random.randint(100, const.WIDTH-200)
                 self.rocks[i].rect.x, self.rocks[i].rect.y=self.rocks[i].x, self.rocks[i].y
                 
-                
+        #for the scenes
+        self.sceneNum=0  
+        self.timer=0
 
 
 
