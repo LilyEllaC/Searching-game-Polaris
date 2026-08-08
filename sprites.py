@@ -81,23 +81,90 @@ class Player:
         return globalX
 
 class Ducks:
-    def __init__(self, globalX, x, y, text, number):
+    def __init__(self, globalX, x, y, text, number, answer):
         self.x=globalX+x
         self.y=y
         self.text=text
+        self.answered=False
         if y>const.HEIGHT//2:
             self.direction=90
         else: 
             self.direction=270
 
+        #images
         ducks=["assets/redDuck.png", "assets/orangeDuck.png", "assets/greenDuck.png", "assets/blueDuck.png", "assets/purpleDuck.png"]
         image=pygame.image.load(ducks[number])
         self.image=pygame.transform.scale(image, (130, 100))
         self.image=pygame.transform.rotate(self.image, self.direction)
 
+        #answer
+        self.answerStuff=Answer(answer, x-50, y-40)
+        self.answerBox=Boxes(x-50, y-40, 1)
+
     def draw(self, globalX):
         const.SCREEN.blit(self.image, (self.x+globalX, self.y))
         util.toScreen(self.text, const.FONT30, const.BLACK, self.x+globalX, self.y-50)
+        self.answerBox.x=self.x-50+globalX
+        if self.answerBox.hovered:
+            self.answerStuff.mouseOver=True
+        else:
+            self.answerStuff.mouseOver=False
+        self.answerStuff.x=self.x-50+globalX
+        self.answerBox.hoveredOver()
+        self.answerStuff.draw()
+        
+
+class Boxes:
+    def __init__(self, x, y, colourNum):
+        self.x = x
+        self.y = y
+        self.special = colourNum == 2
+        self.width=100
+        self.height=30
+        self.hovered=False
+        self.colourNum = 0
+        self.colours = [const.WHITE, const.GRAY, const.RED, const.DARK_RED]
+        self.colour = self.colours[colourNum]
+        self.rect = (x, y, self.width, self.height)
+        self.image = pygame.draw.rect(const.SCREEN, self.colour, self.rect)
+
+    def hoveredOver(self):
+        mouseX, mouseY = pygame.mouse.get_pos()
+        # having it not flash
+        if self.colourNum == 0 or self.colourNum == 1:
+            self.colourNum = 0
+        else:
+            self.colourNum = 2
+            self.hovered=False
+        # changing it
+        if (
+            (mouseX > self.x and mouseX < self.x + self.width)
+            and (mouseY > self.y and mouseY < self.y + self.height)
+            and self.colourNum % 2 == 0
+        ):
+            self.colourNum += 1
+            self.hovered=True
+        self.rect=(self.x, self.y, self.width, self.height)
+        self.colour = self.colours[self.colourNum]
+        self.image = pygame.draw.rect(const.SCREEN, self.colour, self.rect)
+
+
+class Answer:
+    def __init__(self, correctResponse, x, y):
+        self.letter = " "
+        self.font = const.FONT30
+        self.correctResponse = correctResponse
+        self.x = x + 2
+        self.y = y + 2
+
+        self.mouseOver = False
+
+    def draw(self):
+        if self.letter == self.correctResponse:
+            colour = const.GREEN
+        else:
+            colour = const.BLACK
+        util.toScreenCorner(self.letter, self.font, colour, self.x, self.y)
 
 class Geese:
     def __init__(self, x, y):
