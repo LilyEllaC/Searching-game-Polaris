@@ -83,6 +83,7 @@ class Ducks:
     def __init__(self, globalX, x, y, text, number, answer):
         self.x=globalX+x
         self.y=y
+        self.number=number
         self.text=text
         self.answered=False
         if y>const.HEIGHT//2:
@@ -95,12 +96,20 @@ class Ducks:
         image=pygame.image.load(ducks[number])
         self.image=pygame.transform.scale(image, (130, 100))
         self.image=pygame.transform.rotate(self.image, self.direction)
+        if number==4:
+            self.pineappleImage=pygame.image.load("assets/pineapple.png")
+            self.pineappleImage=pygame.transform.scale(self.pineappleImage, (50,100))
+            self.pineappleImage=pygame.transform.rotate(self.pineappleImage, 45)
+            
 
         #answer
         self.answerStuff=Answer(answer, x-50, y-40)
         self.answerBox=Boxes(x-50, y-40, 1)
 
     def draw(self, globalX):
+        #pineapple
+        if self.number==4:
+            const.SCREEN.blit(self.pineappleImage, (self.x-45+globalX, self.y+50))
         const.SCREEN.blit(self.image, (self.x+globalX, self.y))
         util.toScreen(self.text, const.FONT30, const.BLACK, self.x+globalX, self.y-50)
         self.answerBox.x=self.x-50+globalX
@@ -111,6 +120,9 @@ class Ducks:
         self.answerStuff.x=self.x-50+globalX
         self.answerBox.hoveredOver()
         self.answerStuff.draw()
+
+        
+
         
 class Boxes:
     def __init__(self, x, y, colourNum):

@@ -53,7 +53,7 @@ def showScene():
         util.toScreen("What can I do?", const.FONT60, const.BLACK, const.WIDTH//2, 80)
         gameStuff.timer+=1/const.FPS
 
-        if gameStuff.timer>4:
+        if gameStuff.timer>3:
             gameStuff.sceneNum=3
             gameStuff.timer=0
 
@@ -83,7 +83,7 @@ def showScene():
             #play sound (hopefully)
         gameStuff.timer+=1/const.FPS
         
-        if gameStuff.timer>4:
+        if gameStuff.timer>2:
             return "game"
     return "intro"
 

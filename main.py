@@ -8,7 +8,7 @@ import intro
 # important stuff
 # pylint: disable=no-member
 running=True
-gameState="intro"
+gameState="game"
 
 
 async def main():
