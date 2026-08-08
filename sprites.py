@@ -95,6 +95,7 @@ class Ducks:
         ducks=["assets/redDuck.png", "assets/orangeDuck.png", "assets/greenDuck.png", "assets/blueDuck.png", "assets/purpleDuck.png"]
         image=pygame.image.load(ducks[number])
         self.image=pygame.transform.scale(image, (130, 100))
+        self.startingImage=self.image
         self.image=pygame.transform.rotate(self.image, self.direction)
         if number==4:
             self.pineappleImage=pygame.image.load("assets/pineapple.png")
@@ -106,20 +107,47 @@ class Ducks:
         self.answerStuff=Answer(answer, x-50, y-40)
         self.answerBox=Boxes(x-50, y-40, 1)
 
+        #moving stuff
+        self.speed=7
+        self.goalPositions=pygame.math.Vector2(0, 0)
+        self.positions=pygame.math.Vector2(self.x, self.y)
+
+    def move(self, globalX):
+        if self.answerStuff.correct and self.x!=globalX+220 and self.y!=self.number*30+200:
+            #follow the person when question answered
+            self.goalPositions.x=globalX+2200
+            self.goalPositions.y=self.number*100+200
+    
+            difference=self.goalPositions-(self.positions.x+globalX, self.positions.y)
+            distance=difference.length()
+    
+            #actually moving the thing
+            if distance>self.speed:
+                difference.normalize_ip()
+                self.positions+=difference*self.speed
+    
+                #pointing the dude
+                self.image=self.startingImage
+            self.x, self.y=self.positions
+        
+
     def draw(self, globalX):
         #pineapple
         if self.number==4:
             const.SCREEN.blit(self.pineappleImage, (self.x-45+globalX, self.y+50))
         const.SCREEN.blit(self.image, (self.x+globalX, self.y))
-        util.toScreen(self.text, const.FONT30, const.BLACK, self.x+globalX, self.y-50)
-        self.answerBox.x=self.x-50+globalX
         if self.answerBox.hovered:
             self.answerStuff.mouseOver=True
         else:
             self.answerStuff.mouseOver=False
-        self.answerStuff.x=self.x-50+globalX
-        self.answerBox.hoveredOver()
-        self.answerStuff.draw()
+        #having the stuff disappear shortly after being found
+        if not (self.answerStuff.correct and self.answerStuff.timer>2):
+            util.toScreen(self.text, const.FONT30, const.BLACK, self.x+globalX, self.y-50)
+            self.answerBox.x=self.x-50+globalX
+            self.answerStuff.x=self.x-50+globalX
+            self.answerBox.hoveredOver()
+            self.answerStuff.draw()
+        self.move(globalX)
 
         
 class Boxes:
@@ -159,11 +187,13 @@ class Boxes:
 
 class Answer:
     def __init__(self, correctResponse, x, y):
+        self.correct=False
         self.letter = " "
         self.font = const.FONT30
         self.correctResponse = correctResponse
         self.x = x + 2
         self.y = y + 2
+        self.timer=0
 
         self.mouseOver = False
 
@@ -171,7 +201,8 @@ class Answer:
         if self.letter!=" ":
             print(self.letter+"   "+self.correctResponse)
         if self.letter == self.correctResponse:
-            print("Correct!")
+            self.correct=True
+            self.timer+=1/const.FPS
             colour = const.GREEN
         else:
             colour = const.BLACK
