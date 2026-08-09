@@ -27,9 +27,19 @@ class Game():
                 self.rocks[i].rect.x, self.rocks[i].rect.y=self.rocks[i].x, self.rocks[i].y
             #looping so it works
             while self.player.rect.colliderect(self.rocks[i].rect):
-                print("Fixing")
                 self.rocks[i].x, self.rocks[i].y=random.randint(200, 800), random.randint(100, const.WIDTH-200)
                 self.rocks[i].rect.x, self.rocks[i].rect.y=self.rocks[i].x, self.rocks[i].y
+
+        #geese
+        self.geese=[]
+        bowGooseNum=0
+        for i in range(5):
+            if random.randint(0,10)>=5:
+                image="assets/bowGoose.png"
+                bowGooseNum+=1
+            else:
+                image="assets/goose.png"
+            self.geese.append(sprites.Geese(random.randint(self.maxX+30, self.minX*-1+const.WIDTH-130), random.randint(30, const.HEIGHT-130), image))
 
                         
         #other ducks
@@ -37,13 +47,11 @@ class Game():
         duckWithPineapple=random.randint(0,4)
         hasPineapple[duckWithPineapple]=True
         duckColours=["RED", "ORANGE", "GREEN", "BLUE", "PURPLE"]
-        questions=[("How many of the rocks are red?", " "+str(self.redRockNum)), ("What colour is the that stole the pineapple?"," "+duckColours[duckWithPineapple]), ("How many stickfigures are hidden in the grass?", " 7"), ("How many rocks are there?", " "+str(self.numRocks)), ("last question", " 10")]
+        questions=[("How many of the rocks are red?", " "+str(self.redRockNum)), ("What colour is the that stole the pineapple?"," "+duckColours[duckWithPineapple]), ("How many stickfigures are hidden in the grass?", " 7"), ("How many rocks are there?", " "+str(self.numRocks)), ("How many of the swans have bows?", " "+str(bowGooseNum))]
         self.ducks=[]
-        self.geese=[]
         
         for i in range(5):
             self.ducks.append(sprites.Ducks(self.globalX, random.randint(self.maxX+30, self.minX*-1+const.WIDTH-130), random.randint(30, const.HEIGHT-130), questions[i][0], i, questions[i][1], hasPineapple[i]))
-            self.geese.append(sprites.Geese(random.randint(self.maxX+30, self.minX*-1+const.WIDTH-130), random.randint(30, const.HEIGHT-130)))
         self.finishedDucks=[]
 
         

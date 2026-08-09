@@ -74,7 +74,6 @@ class Player:
     def draw(self):
         self.rect.x, self.rect.y=self.x, self.y
         const.SCREEN.blit(self.image, (self.x, self.y))
-        pygame.draw.rect(const.SCREEN, const.ORANGE, self.rect, 2)
 
 
 class Ducks:
@@ -212,12 +211,12 @@ class Answer:
 
 
 class Geese:
-    def __init__(self, x, y):
+    def __init__(self, x, y, image):
         self.x=x
         self.y=y
         self.width=140
         self.height=100
-        image=pygame.image.load("assets/goose.png")
+        image=pygame.image.load(image)
         self.image=pygame.transform.scale(image,(self.width, self.height))
         self.startingImage=self.image
         self.rect=self.image.get_rect()
@@ -249,7 +248,6 @@ class Geese:
         self.rect.x, self.rect.y=self.positions
         self.rect.x+=globalX
         const.SCREEN.blit(self.image, (self.positions.x+globalX, self.positions.y))
-        pygame.draw.rect(const.SCREEN, const.ORANGE, self.rect, 2)
 
 
 class Rocks:
@@ -290,7 +288,6 @@ class Rocks:
     def draw(self, globalX):
         const.SCREEN.blit(self.image, (self.x+globalX, self.y))
         self.rect.x, self.rect.y=self.x+globalX, self.y
-        pygame.draw.rect(const.SCREEN, const.ORANGE, self.rect, 2)
 
 
 class Background():
