@@ -191,7 +191,7 @@ class Boxes:
 
 class Answer:
     def __init__(self, correctResponse, x, y):
-        self.correct=True#########################debugging
+        self.correct=False#Truedebugging
         self.letter = " "
         self.font = const.FONT30
         self.correctResponse = correctResponse
@@ -338,4 +338,3 @@ class Background():
             self.stairX=self.tubX-self.stairWidth-30
         const.SCREEN.blit(self.stairImage, (self.stairX, self.stairY))
         const.SCREEN.blit(self.duckImageFlipped, (self.duckX, self.duckY))
-        print(str(self.duckX))

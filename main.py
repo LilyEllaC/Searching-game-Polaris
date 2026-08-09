@@ -8,7 +8,7 @@ import scenes
 # important stuff
 # pylint: disable=no-member
 running=True
-gameState="ending"
+gameState="intro"
 
 
 async def main():
