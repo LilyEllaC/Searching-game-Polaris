@@ -2,6 +2,7 @@ import pygame
 import asyncio
 import constants as const
 import utilities as util
+from infoForLevels import game
 import playing
 import scenes
 
@@ -21,6 +22,12 @@ async def main():
             if event.type==pygame.KEYDOWN:
                 if gameState=="game":
                     playing.typing(event)
+            if event.type==pygame.MOUSEBUTTONDOWN:
+                if game.skipButton.image==game.skipButton.imageHovered:
+                    if gameState=="intro": 
+                        gameState="game"
+                elif gameState=="ending":
+                    gameState="game" #will probably change this later.
 
         if gameState=="game":
             gameState=playing.run()

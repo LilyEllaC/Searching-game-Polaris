@@ -24,6 +24,7 @@ def pointTowardsLocation(objStartImage, objX, objY, locaX, locaY):
 
 def showStart():
     game.background.draw(game.globalX)
+    game.skipButton.draw()
     #duck sitting in the space wondering about where his friend is
     if game.sceneNum==0:
         #drawing player and rocks
@@ -113,7 +114,8 @@ def showEnding():
         duck.hasPineapple=False
     game.player.draw()
     game.background.duckImageFlipped=pointTowardsLocation(game.background.duckImage, game.background.duckX, game.background.duckY, game.player.x, game.player.y)
-
+    game.skipButton.draw()
+    
     #geese disappear and screen moves more sideways
     if game.sceneNum==0:
         game.globalX-=10
@@ -169,7 +171,7 @@ def showEnding():
         game.ducks[4].move(game.globalX, const.WIDTH-540, 335)
         if game.player.y>const.HEIGHT//2:
             game.player.y-=60/const.FPS
-            
+
         if game.background.stairY>120:
             game.sceneNum=3
         util.toScreen("We're moving it!", const.FONT60, const.BLACK, const.WIDTH//2, 80)

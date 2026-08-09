@@ -68,6 +68,38 @@ class Game():
         self.disappearanceWidth=25000
         self.disappearance=pygame.transform.scale(pygame.image.load("assets/fadeOut.png"), (const.WIDTH, const.HEIGHT))
 
+        #buttons
+        self.skipButton=Button(const.WIDTH-120, const.HEIGHT-80, 110, 70, "assets/skipButton.png", "assets/skipButtonPressed.png")
+
+
+#buttons
+class Button():
+    def __init__(self, x, y, width, height, imageHovered, imageNorm):
+        self.x=x
+        self.y=y
+        self.width=width
+        self.height=height
+        self.hoveredOver=False
+        image=pygame.image.load(imageHovered)
+        self.imageHovered=pygame.transform.scale(image, (width, height))
+        image=pygame.image.load(imageNorm)
+        self.imageNormal=pygame.transform.scale(image, (width, height))
+        self.image=self.imageNormal
+
+    def update(self):
+        #checking if te mouse is hovered over it
+        mouseX, mouseY=pygame.mouse.get_pos()
+        if mouseX>self.x and mouseX<self.x+self.width and mouseY>self.y and mouseY<self.y+self.height:
+            self.image=self.imageHovered
+            self.hoveredOver=True
+        else:
+            self.image=self.imageNormal
+            self.hoveredOver=False
+
+    def draw(self):
+        const.SCREEN.blit(self.image, (self.x, self.y))
+        self.update()
+
 
 
 #creating the stuff 
