@@ -191,7 +191,7 @@ class Boxes:
 
 class Answer:
     def __init__(self, correctResponse, x, y):
-        self.correct=False
+        self.correct=True#########################debugging
         self.letter = " "
         self.font = const.FONT30
         self.correctResponse = correctResponse
@@ -318,12 +318,16 @@ class Background():
         self.stairY=20
         image=pygame.image.load("assets/stairs.png")
         self.stairImage=pygame.transform.scale(image, (self.stairWidth, self.stairHeight))
+        self.stairImage=pygame.transform.rotate(self.stairImage, 90)
+        self.basicStairImage=self.stairImage
 
         #friend duck
         image=pygame.image.load("assets/rainbowDuck.png")
         self.duckImage=pygame.transform.scale(image, (130, 100))
+        self.duckImageFlipped=pygame.transform.rotate(self.duckImage, 180)
         self.duckX=self.tubX+100
         self.duckY=300
+
         
     def draw(self, globalX):
         self.x=globalX
@@ -333,4 +337,5 @@ class Background():
         if not self.moving:
             self.stairX=self.tubX-self.stairWidth-30
         const.SCREEN.blit(self.stairImage, (self.stairX, self.stairY))
-        const.SCREEN.blit(self.duckImage, (self.duckX, self.duckY))
+        const.SCREEN.blit(self.duckImageFlipped, (self.duckX, self.duckY))
+        print(str(self.duckX))

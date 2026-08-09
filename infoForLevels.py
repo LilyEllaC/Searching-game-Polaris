@@ -1,4 +1,5 @@
 import random
+import pygame
 import sprites
 import constants as const
 
@@ -50,8 +51,16 @@ class Game():
         self.sceneNum=0  
         self.timer=0
         self.ducksArrived=[]
+        self.angle=0
+        self.ducksAtStair=[]
+        end=const.WIDTH
+        self.finalXList=[end-100, end-250, end-200, end-130, end-220]
+        self.finalYList=[300, 200, 400, 200, 300]
+        self.disappearanceHeight=16000
+        self.disappearanceWidth=25000
+        self.disappearance=pygame.transform.scale(pygame.image.load("assets/fadeOut.png"), (const.WIDTH, const.HEIGHT))
 
 
 
 #creating the stuff 
-gameStuff=Game()
+game=Game()
