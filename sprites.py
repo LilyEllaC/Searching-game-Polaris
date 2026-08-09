@@ -25,6 +25,7 @@ class Player:
         self.imageUp=pygame.transform.rotate(self.image, 90)
         self.imageDown=pygame.transform.rotate(self.image, 270)
         self.rect=self.image.get_rect()
+        self.rect.x, self.rect.y=self.x, self.y
 
     def reset(self):
         self.x=const.WIDTH//2
@@ -265,6 +266,7 @@ class Rocks:
         self.image=pygame.transform.scale(image, (self.width, self.height))
         self.image=pygame.transform.rotate(self.image, random.randint(0,360))
         self.rect=self.image.get_rect()
+        self.rect.x, self.rect.y=self.x, self.y
 
 
     def checkCollisions(self, sprite):

@@ -10,9 +10,11 @@ class Game():
         self.maxX=0
         self.player=sprites.Player(self.minX, self.maxX)
         self.background=sprites.Background(self.globalX, self.minX)
+        self.gameTimer=0
 
         #rocks
         self.numRocks=random.randint(3,10)
+        self.numRocks=10
         self.rocks=[]
         self.redRockNum=0
         for i in range(self.numRocks):
@@ -21,14 +23,20 @@ class Game():
                 self.redRockNum+=1
             else: 
                 image="assets/rock.png"
-            self.rocks.append(sprites.Rocks(self.globalX, random.randint(200, 800), random.randint(100, const.WIDTH-200), image))
-            if self.player.rect.colliderect(self.rocks[i].rect):
-                self.rocks[i].x, self.rocks[i].y=random.randint(200, 800), random.randint(100, const.WIDTH-200)
-                self.rocks[i].rect.x, self.rocks[i].rect.y=self.rocks[i].x, self.rocks[i].y
-            #looping so it works
-            while self.player.rect.colliderect(self.rocks[i].rect):
-                self.rocks[i].x, self.rocks[i].y=random.randint(200, 800), random.randint(100, const.WIDTH-200)
-                self.rocks[i].rect.x, self.rocks[i].rect.y=self.rocks[i].x, self.rocks[i].y
+            self.rocks.append(sprites.Rocks(self.globalX, random.randint(200, 800), random.randint(50, const.HEIGHT-150), image))
+            for rock in self.rocks:
+                if rock.rect.colliderect(self.rocks[i].rect) or self.player.rect.colliderect(self.rocks[i].rect):
+                    oldX=self.rocks[i].x
+                    self.rocks[i].x, self.rocks[i].y=random.randint(200, 800), random.randint(50, const.HEIGHT-150)
+                    self.rocks[i].rect.x, self.rocks[i].rect.y=self.rocks[i].x, self.rocks[i].y
+                    print("old: "+str(oldX)+" new: "+str(self.rocks[i].x)+"     "+str(i))
+                    #looping so it works
+                    while self.player.rect.colliderect(self.rocks[i].rect):
+                        print("more new placements")
+                        oldX=self.rocks[i].x
+                        self.rocks[i].x, self.rocks[i].y=random.randint(200, 800), random.randint(50, const.HEIGHT-150)
+                        self.rocks[i].rect.x, self.rocks[i].rect.y=self.rocks[i].x, self.rocks[i].y
+                        print("old: "+str(oldX)+" new: "+str(self.rocks[i].x)+"     "+str(i))
 
         #geese
         self.geese=[]

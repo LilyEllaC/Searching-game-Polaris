@@ -2,7 +2,6 @@ import random
 import pygame
 import constants as const
 import utilities as util
-import infoForLevels 
 from infoForLevels import game
 # pylint: disable=no-member
 
@@ -56,6 +55,7 @@ def run():
             game.globalX=0
             goose.positions=pygame.math.Vector2(random.randint(game.maxX+30, game.minX*-1+const.WIDTH-130), random.randint(30, const.HEIGHT-130))
 
+    game.gameTimer+=1/const.FPS
     #ending
     if len(game.finishedDucks)==5 and game.globalX<=game.minX:
         return "ending"

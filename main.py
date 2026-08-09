@@ -5,6 +5,7 @@ import utilities as util
 from infoForLevels import game
 import playing
 import scenes
+import gameOver
 
 # important stuff
 # pylint: disable=no-member
@@ -26,8 +27,8 @@ async def main():
                 if game.skipButton.image==game.skipButton.imageHovered:
                     if gameState=="intro": 
                         gameState="game"
-                elif gameState=="ending":
-                    gameState="game" #will probably change this later.
+                    elif gameState=="ending":
+                        gameState="showPoints" 
 
         if gameState=="game":
             gameState=playing.run()
@@ -35,6 +36,8 @@ async def main():
             gameState=scenes.showStart()
         elif gameState=="ending":
             gameState=scenes.showEnding()
+        elif gameState=="showPoints":
+            gameState=gameOver.show()
 
         pygame.display.flip()
         const.CLOCK.tick(const.FPS)
