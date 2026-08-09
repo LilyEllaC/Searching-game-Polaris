@@ -32,6 +32,10 @@ def run():
 
     for duck in gameStuff.ducks:
         duck.draw(gameStuff.globalX)
+        duck.move(gameStuff.globalX, gameStuff.globalX+2200, duck.number*100+200)
+
+        if duck.answerStuff.correct and duck not in gameStuff.finishedDucks:
+            gameStuff.finishedDucks.append(duck)
         
     for goose in gameStuff.geese:
         goose.draw(gameStuff.player.x, gameStuff.player.y, gameStuff.globalX)
@@ -52,3 +56,7 @@ def run():
             gameStuff.globalX=0
             goose.positions=pygame.math.Vector2(random.randint(gameStuff.maxX+30, gameStuff.minX*-1+const.WIDTH-130), random.randint(30, const.HEIGHT-130))
 
+    #ending
+    if len(gameStuff.finishedDucks)==5 and gameStuff.globalX<=gameStuff.minX:
+        return "ending"
+    return "game"

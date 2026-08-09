@@ -49,7 +49,6 @@ class Player:
                 globalX+=self.speed
                 #re-evaluate if allowed 
                 if globalX>=self.maxX:
-                    print("X: "+str(globalX))
                     self.allowedLeft=False
                 if globalX>=self.minX:
                     self.allowedRight=True
@@ -63,7 +62,6 @@ class Player:
                 globalX-=self.speed
                 #re-evaluate if allowed 
                 if globalX<=self.minX:
-                    print("X: "+str(globalX))
                     self.allowedRight=False
                 if globalX<=self.maxX:
                     self.allowedLeft=True
@@ -80,7 +78,7 @@ class Player:
 
 
 class Ducks:
-    def __init__(self, globalX, x, y, text, number, answer):
+    def __init__(self, globalX, x, y, text, number, answer, hasPineapple):
         self.x=globalX+x
         self.y=y
         self.number=number
@@ -97,7 +95,8 @@ class Ducks:
         self.image=pygame.transform.scale(image, (130, 100))
         self.startingImage=self.image
         self.image=pygame.transform.rotate(self.image, self.direction)
-        if number==4:
+        self.hasPineapple=hasPineapple
+        if self.hasPineapple:
             self.pineappleImage=pygame.image.load("assets/pineapple.png")
             self.pineappleImage=pygame.transform.scale(self.pineappleImage, (50,100))
             self.pineappleImage=pygame.transform.rotate(self.pineappleImage, 45)
@@ -111,12 +110,13 @@ class Ducks:
         self.speed=7
         self.goalPositions=pygame.math.Vector2(0, 0)
         self.positions=pygame.math.Vector2(self.x, self.y)
+        self.arrived=False
 
-    def move(self, globalX):
-        if self.answerStuff.correct and self.x!=globalX+220 and self.y!=self.number*30+200:
+    def move(self, globalX, x, y):
+        if self.answerStuff.correct:
             #follow the person when question answered
-            self.goalPositions.x=globalX+2200
-            self.goalPositions.y=self.number*100+200
+            self.goalPositions.x=x
+            self.goalPositions.y=y
     
             difference=self.goalPositions-(self.positions.x+globalX, self.positions.y)
             distance=difference.length()
@@ -128,12 +128,17 @@ class Ducks:
     
                 #pointing the dude
                 self.image=self.startingImage
+                #angle
+                angle=difference.angle_to(pygame.math.Vector2(1,0))
+                self.image=pygame.transform.rotate(self.startingImage, angle)
+            else: 
+                self.arrived=True
             self.x, self.y=self.positions
         
 
     def draw(self, globalX):
         #pineapple
-        if self.number==4:
+        if self.hasPineapple:
             const.SCREEN.blit(self.pineappleImage, (self.x-45+globalX, self.y+50))
         const.SCREEN.blit(self.image, (self.x+globalX, self.y))
         if self.answerBox.hovered:
@@ -147,7 +152,6 @@ class Ducks:
             self.answerStuff.x=self.x-50+globalX
             self.answerBox.hoveredOver()
             self.answerStuff.draw()
-        self.move(globalX)
 
         
 class Boxes:
@@ -198,8 +202,6 @@ class Answer:
         self.mouseOver = False
 
     def draw(self):
-        if self.letter!=" ":
-            print(self.letter+"   "+self.correctResponse)
         if self.letter == self.correctResponse:
             self.correct=True
             self.timer+=1/const.FPS
@@ -251,7 +253,7 @@ class Geese:
 
 
 class Rocks:
-    def __init__(self, globalX, x, y):
+    def __init__(self, globalX, x, y, image):
         self.x=globalX+x
         self.y=y
         self.width=130
@@ -260,8 +262,8 @@ class Rocks:
             self.direction=90
         else: 
             self.direction=270
-
-        image=pygame.image.load("assets/rock.png")
+        
+        image=pygame.image.load(image)
         self.image=pygame.transform.scale(image, (self.width, self.height))
         self.image=pygame.transform.rotate(self.image, random.randint(0,360))
         self.rect=self.image.get_rect()
@@ -316,6 +318,12 @@ class Background():
         self.stairY=20
         image=pygame.image.load("assets/stairs.png")
         self.stairImage=pygame.transform.scale(image, (self.stairWidth, self.stairHeight))
+
+        #friend duck
+        image=pygame.image.load("assets/rainbowDuck.png")
+        self.duckImage=pygame.transform.scale(image, (130, 100))
+        self.duckX=self.tubX+100
+        self.duckY=300
         
     def draw(self, globalX):
         self.x=globalX
@@ -325,3 +333,4 @@ class Background():
         if not self.moving:
             self.stairX=self.tubX-self.stairWidth-30
         const.SCREEN.blit(self.stairImage, (self.stairX, self.stairY))
+        const.SCREEN.blit(self.duckImage, (self.duckX, self.duckY))

@@ -3,12 +3,12 @@ import asyncio
 import constants as const
 import utilities as util
 import playing
-import intro
+import scenes
 
 # important stuff
 # pylint: disable=no-member
 running=True
-gameState="game"
+gameState="intro"
 
 
 async def main():
@@ -23,9 +23,11 @@ async def main():
                     playing.typing(event)
 
         if gameState=="game":
-            playing.run()
+            gameState=playing.run()
         elif gameState=="intro":
-            gameState=intro.showScene()
+            gameState=scenes.showStart()
+        elif gameState=="ending":
+            gameState=scenes.showEnding()
 
         pygame.display.flip()
         const.CLOCK.tick(const.FPS)

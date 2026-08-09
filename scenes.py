@@ -8,7 +8,7 @@ def imageToScreen(imageName, x, y, width, height):
     image = pygame.transform.scale(image, (width, height))
     const.SCREEN.blit(image, (x, y))
 
-def showScene():
+def showStart():
     gameStuff.background.draw(gameStuff.globalX)
     #duck sitting in the space wondering about where his friend is
     if gameStuff.sceneNum==0:
@@ -85,11 +85,61 @@ def showScene():
         gameStuff.timer+=1/const.FPS
         
         if gameStuff.timer>2:
+            gameStuff.sceneNum=0
             return "game"
     return "intro"
 
 
 
 
+def showEnding():
+    #basic stuff for all parts of the scene
+    const.SCREEN.fill((106, 168, 79))
+    gameStuff.background.draw(gameStuff.globalX)
+    for duck in gameStuff.ducks:
+        duck.draw(gameStuff.globalX)
+        if duck.number==4:
+            duck.number=3
+    gameStuff.player.draw()
 
-    #game
+    #geese disappear and screen moves more sideways
+    if gameStuff.sceneNum==0:
+        gameStuff.globalX-=10
+        if gameStuff.globalX<gameStuff.minX-200:
+            gameStuff.sceneNum=1
+            gameStuff.ducks[0].arrived=False
+            gameStuff.ducks[1].arrived=False
+            gameStuff.ducks[2].arrived=False
+            gameStuff.ducks[3].arrived=False
+            gameStuff.ducks[4].arrived=False
+    #ducks move towards the stairs
+    elif gameStuff.sceneNum==1:
+        #gameStuff.player.x+=1
+
+        gameStuff.ducks[0].move(gameStuff.globalX, const.WIDTH-800, 5)
+        gameStuff.ducks[1].move(gameStuff.globalX, const.WIDTH-800, 105)
+        gameStuff.ducks[2].move(gameStuff.globalX, const.WIDTH-800, 205)
+        gameStuff.ducks[3].move(gameStuff.globalX, const.WIDTH-670, 205)
+        gameStuff.ducks[4].move(gameStuff.globalX, const.WIDTH-540, 205)
+
+        duckPositions=[0, 0, 45, 90, 90]
+        for duck in gameStuff.ducks:
+            if duck.arrived and duck not in gameStuff.ducksArrived:
+                duck.image=pygame.transform.rotate(duck.startingImage, duckPositions[duck.number])
+                gameStuff.ducksArrived.append(duck)
+
+
+
+    #stairs turn
+
+    #stairs move to the edge of the tub
+
+    #player goes first and goes to friend
+
+    #everyone else follows
+
+    #screen shrinks to just the two friend duckos with words "Back Together"
+
+    #goes to play again screen with high scores?
+
+    return "ending"
