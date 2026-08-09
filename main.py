@@ -2,6 +2,7 @@ import pygame
 import asyncio
 import constants as const
 import utilities as util
+import infoForLevels
 from infoForLevels import game
 import playing
 import scenes
@@ -29,6 +30,11 @@ async def main():
                         gameState="game"
                     elif gameState=="ending":
                         gameState="showPoints" 
+                        game.highScore=gameOver.replaceTimes(game.gameTimer)
+                if game.replayButton.image==game.replayButton.imageHovered:
+                    infoForLevels.game.restart()
+                    gameState="game"
+
 
         if gameState=="game":
             gameState=playing.run()

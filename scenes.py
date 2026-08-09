@@ -2,6 +2,7 @@ import pygame
 import constants as const
 import utilities as util
 from infoForLevels import game
+import gameOver
 
 def imageToScreen(imageName, x, y, width, height):
     image = pygame.image.load(imageName)
@@ -115,12 +116,14 @@ def showEnding():
     game.player.draw()
     game.background.duckImageFlipped=pointTowardsLocation(game.background.duckImage, game.background.duckX, game.background.duckY, game.player.x, game.player.y)
     game.skipButton.draw()
-    
+
     #geese disappear and screen moves more sideways
     if game.sceneNum==0:
         game.globalX-=10
         if game.player.y>const.HEIGHT//2:
             game.player.y-=60/const.FPS
+        elif game.player.y<const.HEIGHT//2-20:
+            game.player.y+=60/const.FPS
         if game.globalX<game.minX-200:
             game.sceneNum=1
             game.ducks[0].arrived=False
@@ -149,6 +152,8 @@ def showEnding():
             game.background.duckX=game.background.tubX+100
         if game.player.y>const.HEIGHT//2:
             game.player.y-=60/const.FPS
+        elif game.player.y<const.HEIGHT//2-20:
+            game.player.y+=60/const.FPS
 
 
         duckPositions=[0, 0, 45, 90, 90]
@@ -171,6 +176,8 @@ def showEnding():
         game.ducks[4].move(game.globalX, const.WIDTH-540, 335)
         if game.player.y>const.HEIGHT//2:
             game.player.y-=60/const.FPS
+        elif game.player.y<const.HEIGHT//2-20:
+            game.player.y+=60/const.FPS
 
         if game.background.stairY>120:
             game.sceneNum=3
@@ -226,6 +233,7 @@ def showEnding():
 
         if game.ducks[0].y>105:
             game.sceneNum+=1
+            game.timer=0
         util.toScreen("I missed you!", const.FONT60, const.BLACK, const.WIDTH//2, 80)
 
     #screen shrinks to just the two friend duckos with words "Back Together"
@@ -238,7 +246,9 @@ def showEnding():
             #game.disappearanceWidth*=0.99
         game.timer+=1/const.FPS
         if game.timer>2:
-            game.sceneNum=7
+            game.timer=0
+            game.highScore=gameOver.replaceTimes(game.gameTimer)
+            return "showPoints"
         util.toScreen("And they were reunited", const.FONT60, const.WHITE, const.WIDTH//2, 80)
 
 
